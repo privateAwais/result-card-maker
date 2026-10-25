@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result Card Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700;800&family=Noto+Sans+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel noprint">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <h1>Result Card Maker</h1>
+    <div style="display:flex; gap:10px;">
+      <a href="marks_sheet.html" target="_blank" style="font-size:13px; color:#047857; font-weight:700; text-decoration:none; background:#ecfdf5; padding:6px 14px; border-radius:20px; border:1px solid #a7f3d0; display:inline-flex; align-items:center; gap:6px;">
+        📝 Marks Sheet Form (پرنٹ فارم)
+      </a>
+      <a href="poster.html" target="_blank" style="font-size:13px; color:var(--ui); font-weight:700; text-decoration:none; background:#eff6ff; padding:6px 14px; border-radius:20px; border:1px solid #bfdbfe; display:inline-flex; align-items:center; gap:6px;">
+        📢 Marketing Poster (اردو اشتہار)
+      </a>
+    </div>
+  </div>
+  <p class="sub">Excel upload karein &rarr; saare bachon ke result cards ek hi baar mein ban jayenge &rarr; Print / Save as PDF.</p>
+
+  <div class="steps">
+    <div class="box">
+      <h2>1. Excel file</h2>
+      <input type="file" id="fileInput" accept=".xlsx,.csv">
+      <div class="hint">
+        Pehli row (header) mein yeh columns hon: <b>Roll No, Name, Father Name, Class</b>, phir har subject ka naam
+        (jaise English, Math, Urdu). Neeche har bachay ke obtained marks.<br>
+        Absent ho to <b>A</b> likhein. Jis bachay ka subject nahi hai, wo cell khali chhor dein.<br>
+        Har class ki alag sheet ho to saari sheets parh li jayengi.
+      </div>
+      <div style="margin-top:10px; display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="sample_students.xlsx" download class="hint" style="color:var(--ui); font-weight:600;">📥 Sample Excel file download karein</a>
+        <a href="marks_sheet.html" target="_blank" class="hint" style="color:#047857; font-weight:700;">📄 Printable Blank Marks Sheet Form (PDF)</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>2. School ki maloomat</h2>
+      <label>School ka naam</label>
+      <input type="text" id="school" value="The Red Rose International School">
+      <label>Address / Phone</label>
+      <input type="text" id="address" value="Hudiara Lahore Cantt 0301-8865089">
+      <label>Card ka title</label>
+      <input type="text" id="title" value="Annual Result Card 2025-26">
+      <div class="row">
+        <div><label>Left logo</label><input type="file" id="logoLInput" accept="image/*"></div>
+        <div><label>Right logo</label><input type="file" id="logoRInput" accept="image/*"></div>
+      </div>
+      <div class="hint">School logo upload karein (PNG/JPG). Agar upload nahi karenge to card par koi logo show nahi hoga.</div>
+      <button class="btn alt small" id="logoReset" style="margin-top:8px">Logos hatayein (Clear logos)</button>
+    </div>
+
+    <div class="box">
+      <h2>3. Result ke qaidey (Lahore Board)</h2>
+      <label>Card ki zaban (Language)</label>
+      <select id="cardLang" style="font-weight:700">
+        <option value="en" selected>English Version</option>
+        <option value="ur">اردو ہائبرڈ ورژن (Urdu Hybrid - RTL)</option>
+      </select>
+      <label>Pass % (har subject aur overall)</label>
+      <input type="number" id="passPct" value="33" min="0" max="100" style="width:90px">
+      <label class="check"><input type="checkbox" id="optPos" checked> Position dikhani hai</label>
+      
+      <label>Position ka tareeqa (Method)</label>
+      <select id="posMethod">
+        <option value="rank">Class Toppers (1st, 2nd, 3rd - Sabse zyada marks)</option>
+        <option value="slab">Percentage Slabs (80%+ = 1st, 70%+ = 2nd, 60%+ = 3rd)</option>
+      </select>
+
+      <div id="slabBands" style="display:none">
+        <label>Slabs ke mutabiq minimum %</label>
+        <div class="bands">1st: <input type="number" id="b1" value="80"> 2nd: <input type="number" id="b2" value="70"> 3rd: <input type="number" id="b3" value="60"></div>
+      </div>
+      
+      <div class="hint">
+        <b>BISE Lahore Rules:</b> Pass % 33% hai (A+: 80%+, A: 70%+, B: 60%+, C: 50%+, D: 40%+, E: 33%+). 33% se kam par Grade F (Fail).<br>
+        <b>Fail Rule:</b> 2 ya zyada subjects mein fail ya overall % &lt; 33% to FAIL (Grade F, position khali).<br>
+        <b>1 Subject Fail Rule:</b> Agar bacha sirf 1 subject mein fail ho to PASS rahega magar uski Position <b>disable</b> (khali) rahegi.
+      </div>
+    </div>
+  </div>
+
+  <div class="box wide">
+    <h2>4. Classes aur subjects</h2>
+    <div id="classesHolder" class="hint">Excel upload karne ke baad yahan har class ke subjects aa jayenge. Aap subject ka naam, total marks badal sakte hain, subject hata sakte hain ya naya add kar sakte hain.</div>
+  </div>
+
+  <div id="status"></div>
+  <div class="warnbox" id="warnbox"></div>
+
+  <div class="toolbar">
+    <button class="btn" id="printBtn" disabled>Print / PDF save karein</button>
+    <div style="display:flex; align-items:center; gap:6px; font-size:13px;">
+      <b>Class:</b>
+      <select id="classFilter" style="width:auto; padding:5px 9px; font-size:13px; min-width:160px;">
+        <option value="all">Saari Classes (All)</option>
+      </select>
+    </div>
+    <span class="hint" id="countInfo" style="margin:0"></span>
+    <div class="zoom">Preview size
+      <input type="range" id="zoom" min="40" max="110" value="70">
+      <span id="zoomVal">70%</span>
+    </div>
+  </div>
+  <div class="hint">
+    Print window mein <b>Destination: Save as PDF</b>, <b>Paper size: A4</b>, <b>Margins: None</b>,
+    aur <b>Background graphics</b> ON rakhein.
+  </div>
+</div>
+
+<div id="pages"><div class="empty noprint">Abhi koi result card nahi. Upar se Excel file chunein.</div></div>
+
+<script src="xlsx-reader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

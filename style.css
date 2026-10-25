@@ -1,0 +1,724 @@
+:root {
+  --maroon: #8b1a2b;
+  --navy: #17324f;
+  --ink: #14243a;
+  --line: #1c2b3a;
+  --ui: #1f4e78;
+  --warn: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #d9dee5;
+  color: #1b1f24;
+}
+
+/* ================= Control panel (print mein nazar nahi aata) ================= */
+.panel {
+  max-width: 1150px;
+  margin: 16px auto;
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+
+.panel h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  color: var(--ui);
+}
+
+.panel .sub {
+  margin: 0 0 14px;
+  color: #55606c;
+  font-size: 14px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.box {
+  border: 1px solid #cdd6df;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fafcfe;
+}
+
+.box.wide {
+  margin-top: 14px;
+}
+
+.box h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--ui);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 8px 0 3px;
+  color: #384552;
+}
+
+input[type=text],
+input[type=number],
+select {
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 14px;
+  border: 1px solid #b9c4cf;
+  border-radius: 6px;
+  background: #fff;
+}
+
+input[type=file] {
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row>div {
+  flex: 1;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ui);
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #17405f;
+}
+
+.btn.small {
+  padding: 5px 11px;
+  font-size: 13px;
+}
+
+.btn.alt {
+  background: #fff;
+  color: var(--ui);
+  border: 1px solid var(--ui);
+}
+
+.btn.alt:hover {
+  background: #eaf1f8;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: #5d6975;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+}
+
+#status {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+#status.ok {
+  color: #166534;
+}
+
+#status.err {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.warnbox {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: var(--warn);
+  font-size: 13px;
+  border-radius: 7px;
+  display: none;
+}
+
+.warnbox ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.toolbar .zoom {
+  margin-left: auto;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bands {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.bands input {
+  width: 62px;
+  padding: 5px 7px;
+}
+
+/* Class-wise subjects editor */
+details.cls {
+  border: 1px solid #cdd6df;
+  border-radius: 8px;
+  background: #fff;
+  margin-top: 8px;
+}
+
+details.cls>summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+details.cls>summary span {
+  font-weight: 400;
+  color: #5d6975;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.cbody {
+  padding: 8px 14px 14px;
+}
+
+table.subj {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+table.subj th {
+  text-align: left;
+  font-size: 12px;
+  color: #5d6975;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+table.subj td {
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+table.subj input.sname {
+  width: 100%;
+}
+
+table.subj input.stotal {
+  width: 90px;
+}
+
+table.subj .src {
+  font-size: 12px;
+  color: #5d6975;
+}
+
+table.subj .src.no {
+  color: var(--warn);
+}
+
+.x {
+  border: 0;
+  background: #fde8e8;
+  color: #b91c1c;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.x:hover {
+  background: #fbcaca;
+}
+
+/* ================= Report card (A4) ================= */
+#pages {
+  padding: 10px 0 40px;
+}
+
+.page {
+  width: 210mm;
+  height: 296mm;
+  margin: 0 auto 14px;
+  background: #fff;
+  padding: 7mm;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+  page-break-after: always;
+  break-after: page;
+  position: relative;
+}
+
+/* Border B: ribbon + do patli lines */
+.frame {
+  height: 100%;
+  border: 14px solid;
+  border-image: repeating-linear-gradient(45deg,
+      #8b1a2b 0 5px, #ffffff 5px 8px, #17324f 8px 13px, #ffffff 13px 16px) 14;
+  padding: 4px;
+}
+
+.l1 {
+  height: 100%;
+  border: 1.6px solid var(--maroon);
+  padding: 2px;
+}
+
+.l2 {
+  height: 100%;
+  border: 1px solid var(--navy);
+  padding: 4.5mm 6mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.wm {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 105mm;
+  height: 105mm;
+  margin: -52mm 0 0 -52mm;
+  object-fit: contain;
+  opacity: .07;
+  pointer-events: none;
+}
+
+.l2>* {
+  position: relative;
+}
+
+.l2>.wm {
+  position: absolute;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.logo {
+  width: 30mm;
+  height: 30mm;
+  object-fit: contain;
+  flex: none;
+}
+
+.logo.hidden {
+  visibility: hidden;
+}
+
+.head .txt {
+  flex: 1;
+  text-align: center;
+}
+
+.head h1 {
+  margin: 0;
+  font-family: "Arial Black", Impact, "Arial Narrow Bold", sans-serif;
+  font-size: 20pt;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.head p {
+  margin: 1.6mm 0 0;
+  font-size: 11.5pt;
+  font-weight: 700;
+}
+
+.title {
+  text-align: center;
+  margin: 4.5mm 0 1.5mm;
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.band {
+  height: 1.2mm;
+  margin: 0 14mm 4.5mm;
+  background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 2.2mm;
+  column-gap: 4mm;
+  font-size: 12.5pt;
+  margin: 0 2mm 4.5mm;
+}
+
+.info .k {
+  font-weight: 700;
+  display: inline-block;
+  min-width: 29mm;
+}
+
+.info .kr {
+  min-width: 24mm;
+}
+
+.info .v {
+  unicode-bidi: plaintext;
+}
+
+.info .g {
+  font-weight: 700;
+}
+
+.info .gd {
+  font-size: 10pt;
+}
+
+.pline {
+  display: inline-block;
+  width: 34mm;
+  border-bottom: 1.2px solid var(--line);
+  vertical-align: baseline;
+  height: 1em;
+}
+
+table.marks {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5pt;
+}
+
+table.marks th,
+table.marks td {
+  border: 1.2px solid var(--line);
+  padding: 1.5mm 2mm;
+  text-align: center;
+  height: var(--rh, 10mm);
+}
+
+table.marks th {
+  font-weight: 700;
+  line-height: 1.12;
+  background: var(--navy);
+  color: #fff;
+}
+
+table.marks td.subj {
+  font-weight: 700;
+}
+
+table.marks td.res {
+  font-size: 11.5pt;
+}
+
+table.marks tbody tr:nth-child(even) td {
+  background: #f2f4f8;
+}
+
+table.marks tr.total td {
+  font-weight: 700;
+  background: #e3e7ee !important;
+  font-size: 13.5pt;
+}
+
+.fail {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.signs {
+  display: flex;
+  justify-content: space-between;
+  gap: 7mm;
+  margin: 6mm 0 0;
+}
+
+.signs .s {
+  flex: 1;
+  border: 1.2px solid var(--line);
+  padding: 2.5mm 3.5mm 6mm;
+  font-size: 12pt;
+  display: flex;
+  gap: 2mm;
+  align-items: baseline;
+  background: rgba(255, 255, 255, .75);
+}
+
+.signs .s span.ln {
+  flex: 1;
+  border-bottom: 1.2px solid var(--line);
+  height: 1px;
+}
+
+.remarks {
+  margin: 5mm 0 0;
+  flex: 1;
+  min-height: 30mm;
+  max-height: 80mm;
+  border: 1.2px solid var(--line);
+  padding: 2.5mm 4mm;
+  font-size: 12pt;
+  position: relative;
+  background: rgba(255, 255, 255, .75);
+}
+
+.remarks .rl {
+  margin-top: 7.5mm;
+  border-bottom: 1.1px solid var(--line);
+  height: 0;
+}
+
+.remarks .rtext {
+  position: absolute;
+  left: 4mm;
+  right: 4mm;
+  top: 8.5mm;
+  line-height: 8mm;
+  font-size: 12pt;
+  unicode-bidi: plaintext;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #5d6975;
+  font-size: 15px;
+}
+
+/* ================= Urdu Hybrid Card Styles (Full A4 Page Fit & Authentic Nastaliq) ================= */
+.l2.urdu-card {
+  direction: rtl;
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+  text-align: right;
+  padding: 4.5mm 6mm 4.5mm;
+}
+
+.l2.urdu-card .head {
+  gap: 4mm;
+}
+
+.l2.urdu-card .head .txt h1 {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+  font-size: 19pt;
+  line-height: 1.5;
+  text-transform: none;
+  margin: 0;
+  color: var(--navy);
+}
+
+.l2.urdu-card .head .txt p {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  margin: 1.5mm 0 0;
+  font-weight: 700;
+}
+
+.l2.urdu-card .title {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 16.5pt;
+  line-height: 1.5;
+  margin: 3mm 0 2mm;
+  font-weight: 700;
+}
+
+.l2.urdu-card .band {
+  margin: 0 14mm 3.5mm;
+  height: 1.2mm;
+  background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+}
+
+.l2.urdu-card .info {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 11.5pt;
+  line-height: 1.6;
+  row-gap: 2.2mm;
+  column-gap: 4mm;
+  margin: 0 2mm 3.5mm;
+}
+
+.l2.urdu-card .info .k {
+  min-width: 30mm;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.l2.urdu-card .info .kr {
+  min-width: 24mm;
+}
+
+.l2.urdu-card .info .v {
+  font-family: 'Montserrat', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', sans-serif;
+  font-weight: 700;
+}
+
+.l2.urdu-card .pline {
+  display: inline-block;
+  width: 34mm;
+  border-bottom: 1.2px solid var(--line);
+  vertical-align: baseline;
+  height: 1em;
+}
+
+.l2.urdu-card table.marks {
+  font-size: 11.5pt;
+}
+
+.l2.urdu-card table.marks th {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 11pt;
+  line-height: 1.35;
+  padding: 1.8mm 1.5mm;
+  font-weight: 700;
+}
+
+.l2.urdu-card table.marks td {
+  padding: 1.5mm 2mm;
+}
+
+.l2.urdu-card table.marks td.subj {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 12pt;
+  text-align: right;
+  padding-right: 4.5mm;
+  font-weight: 700;
+}
+
+.l2.urdu-card table.marks tr.total td {
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.l2.urdu-card .signs {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 11.5pt;
+  line-height: 1.5;
+  margin: 4.5mm 0 0;
+  gap: 6mm;
+}
+
+.l2.urdu-card .signs .s {
+  padding: 2.5mm 3.5mm 5.5mm;
+  font-size: 11.5pt;
+}
+
+.l2.urdu-card .remarks {
+  font-family: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Regular', 'Noto Nastaliq Urdu', serif;
+  font-size: 11.5pt;
+  line-height: 1.5;
+  margin: 4.5mm 0 0;
+  flex: 1;
+  min-height: 25mm;
+  max-height: none;
+  padding: 2.5mm 4mm;
+}
+
+.l2.urdu-card .remarks .rl {
+  margin-top: 6.5mm;
+}
+
+/* ================= Print / Save as PDF ================= */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .panel,
+  .empty,
+  .noprint {
+    display: none !important;
+  }
+
+  #pages {
+    padding: 0;
+    zoom: 1 !important;
+  }
+
+  .page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
