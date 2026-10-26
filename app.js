@@ -485,7 +485,18 @@
     var l2Class = 'l2' + (isUrdu ? ' urdu-card' : '');
     var l2Attr = isUrdu ? ' dir="rtl"' : '';
 
-    return '<section class="page"><div class="frame"><div class="l1"><div class="' + l2Class + '"' + l2Attr + ' style="--rh:' + rh + 'mm">' +
+    var cardRollDisplay = st.roll ? ('Roll No: <b>' + esc(st.roll) + '</b>') : '';
+    var cardNameDisplay = st.name ? (' | <b>' + esc(st.name) + '</b>') : '';
+    var cardClassDisplay = r.label ? (' (' + esc(r.label) + ')') : '';
+
+    return '<div class="page-card-container" data-roll="' + esc(st.roll || '') + '" data-name="' + esc(st.name || '') + '">' +
+      '<div class="card-bar noprint">' +
+        '<div class="card-bar-info">' +
+          '<span>🎓 ' + cardRollDisplay + cardNameDisplay + cardClassDisplay + '</span>' +
+        '</div>' +
+        '<button type="button" class="btn-single-print" title="Sirf is bachay ka result card print ya save karein">🖨️ Sirf Yeh Card Print Karein</button>' +
+      '</div>' +
+      '<section class="page"><div class="frame"><div class="l1"><div class="' + l2Class + '"' + l2Attr + ' style="--rh:' + rh + 'mm">' +
       (state.logoL ? '<img class="wm" src="' + esc(state.logoL) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
       '<div class="head">' + logoImg(state.logoL) +
         '<div class="txt"><h1>' + esc($('school').value) + '</h1><p>' + esc($('address').value) + '</p></div>' +
@@ -499,7 +510,8 @@
       '</tbody></table>' +
       signsHtml +
       '<div class="remarks">' + remarksLabel + '<div class="rl"></div><div class="rl"></div><div class="rl"></div>' + remarksText + '</div>' +
-    '</div></div></div></section>';
+    '</div></div></div></section>' +
+    '</div>';
   }
 
   function updatePosMethodUI() {
@@ -541,11 +553,44 @@
       ? out.list
       : out.list.filter(function (r) { return r.st.cls === filterVal || r.label === filterVal; });
 
+    var searchInput = $('studentSearch');
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    if (query) {
+      filteredList = filteredList.filter(function (r) {
+        var roll = String(r.st.roll || '').toLowerCase();
+        var name = String(r.st.name || '').toLowerCase();
+        var father = String(r.st.father || '').toLowerCase();
+        return roll.indexOf(query) !== -1 || name.indexOf(query) !== -1 || father.indexOf(query) !== -1;
+      });
+      if ($('clearSearchBtn')) $('clearSearchBtn').style.display = 'inline-block';
+    } else {
+      if ($('clearSearchBtn')) $('clearSearchBtn').style.display = 'none';
+    }
+
+    if (!filteredList.length) {
+      pages.innerHTML = '<div class="empty noprint" style="padding:40px 20px;">' +
+        'Koi bacha nahi mila search query: "<b>' + esc(query) + '</b>"<br>' +
+        '<button type="button" class="btn alt small" id="emptyResetBtn" style="margin-top:12px; cursor:pointer;">✕ Search Clear Karein</button>' +
+        '</div>';
+      var rBtn = $('emptyResetBtn');
+      if (rBtn) {
+        rBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          render();
+        });
+      }
+      $('printBtn').disabled = true;
+      $('countInfo').textContent = '0 cards';
+      applyZoom();
+      return;
+    }
+
     pages.innerHTML = filteredList.map(cardHtml).join('');
     $('printBtn').disabled = false;
     var passed = filteredList.filter(function (r) { return r.pass; }).length;
     var infoText = filteredList.length + ' cards tayyar (' + passed + ' pass, ' + (filteredList.length - passed) + ' fail)';
     if (filterVal !== 'all') infoText += ' [Class: ' + filterVal + ']';
+    if (query) infoText += ' [Search: "' + query + '"]';
     $('countInfo').textContent = infoText;
 
     var wb = $('warnbox');
@@ -675,6 +720,47 @@
     el.addEventListener('input', function () { updatePosMethodUI(); render(); });
     el.addEventListener('change', function () { updatePosMethodUI(); render(); });
   });
+  function printSingleCard(container) {
+    document.body.classList.add('print-single-mode');
+    document.querySelectorAll('.page-card-container').forEach(function (c) {
+      c.classList.remove('target-single-print');
+    });
+    container.classList.add('target-single-print');
+
+    window.print();
+
+    var cleaned = false;
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      document.body.classList.remove('print-single-mode');
+      container.classList.remove('target-single-print');
+      window.removeEventListener('afterprint', cleanup);
+    }
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(cleanup, 2500);
+  }
+
+  if ($('studentSearch')) {
+    $('studentSearch').addEventListener('input', render);
+  }
+  if ($('clearSearchBtn')) {
+    $('clearSearchBtn').addEventListener('click', function () {
+      if ($('studentSearch')) $('studentSearch').value = '';
+      render();
+      if ($('studentSearch')) $('studentSearch').focus();
+    });
+  }
+
+  $('pages').addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn-single-print');
+    if (!btn) return;
+    var container = btn.closest('.page-card-container');
+    if (container) {
+      printSingleCard(container);
+    }
+  });
+
   $('zoom').addEventListener('input', applyZoom);
   $('printBtn').addEventListener('click', function () { window.print(); });
 

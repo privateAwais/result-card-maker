@@ -295,10 +295,64 @@ table.subj .src.no {
   padding: 10px 0 40px;
 }
 
+.page-card-container {
+  width: 210mm;
+  margin: 0 auto 24px;
+}
+
+.card-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 8px 8px 0 0;
+  font-size: 13px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.card-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.card-bar-info b {
+  color: #38bdf8;
+}
+
+.btn-single-print {
+  background: #059669;
+  color: #ffffff;
+  border: 1px solid #10b981;
+  border-radius: 6px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-single-print:hover {
+  background: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-single-print:active {
+  transform: translateY(0);
+}
+
 .page {
   width: 210mm;
   height: 296mm;
-  margin: 0 auto 14px;
+  margin: 0 auto;
   background: #fff;
   padding: 7mm;
   overflow: hidden;
@@ -306,6 +360,7 @@ table.subj .src.no {
   page-break-after: always;
   break-after: page;
   position: relative;
+  border-radius: 0 0 6px 6px;
 }
 
 /* Border B: ribbon + do patli lines */
@@ -695,13 +750,33 @@ table.marks tr.total td {
 
   .panel,
   .empty,
-  .noprint {
+  .noprint,
+  .card-bar {
     display: none !important;
   }
 
   #pages {
     padding: 0;
     zoom: 1 !important;
+  }
+
+  .page-card-container {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.print-single-mode .page-card-container {
+    display: none !important;
+  }
+
+  body.print-single-mode .page-card-container.target-single-print {
+    display: block !important;
+  }
+
+  body.print-single-mode .page-card-container.target-single-print .page {
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
 
   .page {
